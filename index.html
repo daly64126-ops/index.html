@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب لجوء أستراليا</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+    direction: rtl;
+}
+
+.header {
+    background: #007BFF;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.note {
+    font-size: 13px;
+    color: gray;
+    margin-top: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>تعبئة طلب لجوء إلى أستراليا</h2>
+    <p>مساعدة في تعبئة الطلبات فقط</p>
+</div>
+
+<div class="container">
+
+<p>
+نقدم خدمة تعبئة الطلبات وتنظيم المعلومات فقط.<br>
+❗ لسنا جهة حكومية ولا نضمن القبول.<br><br>
+💰 السعر: 50 دولار
+</p>
+
+<form onsubmit="sendToWhatsApp(); return false;">
+
+<label>الاسم الكامل:</label>
+<input type="text" id="name" required>
+
+<label>رقم الهاتف:</label>
+<input type="text" id="phone" required>
+
+<label>الدولة الحالية:</label>
+<input type="text" id="country">
+
+<label>العمر:</label>
+<input type="number" id="age">
+
+<label>سبب طلب اللجوء:</label>
+<textarea id="reason"></textarea>
+
+<label>هل لديك جواز سفر؟</label>
+<select id="passport">
+<option>نعم</option>
+<option>لا</option>
+</select>
+
+<label>ملاحظات إضافية:</label>
+<textarea id="notes"></textarea>
+
+<button type="submit">إرسال الطلب</button>
+
+</form>
+
+<p class="note">
+⚠️ بعد الضغط على "إرسال الطلب"، سيتم فتح واتساب. تأكد من إرسال الرسالة.
+</p>
+
+</div>
+
+<script>
+function sendToWhatsApp() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let country = document.getElementById("country").value;
+    let age = document.getElementById("age").value;
+    let reason = document.getElementById("reason").value;
+    let passport = document.getElementById("passport").value;
+    let notes = document.getElementById("notes").value;
+
+    let message = "📋 طلب لجوء جديد:\n\n";
+    message += "👤 الاسم: " + name + "\n";
+    message += "📞 الهاتف: " + phone + "\n";
+    message += "🌍 الدولة: " + country + "\n";
+    message += "🎂 العمر: " + age + "\n";
+    message += "📄 جواز سفر: " + passport + "\n\n";
+    message += "✍️ السبب:\n" + reason + "\n\n";
+    message += "📝 ملاحظات:\n" + notes;
+
+    let url = "https://wa.me/9613316256?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
